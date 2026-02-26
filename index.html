@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EECE Faculty Announcement Board System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container" id="main-dashboard">
+        <header class="main-header">
+            <div class="header-left">
+                <img src="mapua-logo.png" alt="Mapua Logo" class="logo">
+                <img src="eece-logo.png" alt="EECE Logo" class="logo">
+            </div>
+            <div class="header-center">
+                <img src="matta-logo.png" alt="MATTA Logo" class="header-main-logo">
+            </div>
+            <div class="header-right">
+                <div class="header-info-group">
+                    <div class="audio-status">
+                        <i id="speaker-icon" class="fa-solid fa-bell" style="cursor:pointer;"></i>
+                        <audio id="notifier-sound" src="notifier.mp3"></audio>
+                    </div>
+                    <div class="datetime-box">
+                        <div class="date-container"><i class="fa-regular fa-calendar"></i> <span id="current-date">Loading...</span></div>
+                        <div class="time-container"><i class="fa-regular fa-clock"></i> <span id="current-time">00:00:00 AM</span></div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="grid-layout">
+            <section class="dept-column" id="dept-electrical">
+                <h2 class="dept-title">Electrical Engineering</h2>
+                <div class="fixed-box announcement-box">
+                    <h3 class="box-header">Announcements</h3>
+                    <div class="announcement-list sliding-content"></div>
+                </div>
+                <div class="fixed-box status-box">
+                    <h3 class="box-header">Faculty Status</h3>
+                    <div class="status-list sliding-content"></div>
+                </div>
+            </section>
+
+            <section class="dept-column" id="dept-electronics">
+                <h2 class="dept-title">Electronics Engineering</h2>
+                <div class="fixed-box announcement-box">
+                    <h3 class="box-header">Announcements</h3>
+                    <div class="announcement-list sliding-content"></div>
+                </div>
+                <div class="fixed-box status-box">
+                    <h3 class="box-header">Faculty Status</h3>
+                    <div class="status-list sliding-content"></div>
+                </div>
+            </section>
+
+            <section class="dept-column" id="dept-computer">
+                <h2 class="dept-title">Computer Engineering</h2>
+                <div class="fixed-box announcement-box">
+                    <h3 class="box-header">Announcements</h3>
+                    <div class="announcement-list sliding-content"></div>
+                </div>
+                <div class="fixed-box status-box">
+                    <h3 class="box-header">Faculty Status</h3>
+                    <div class="status-list sliding-content"></div>
+                </div>
+            </section>
+
+            <aside class="calendar-sidebar">
+                <div class="calendar-card">
+                    <div class="calendar-header">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        <span>EECE Calendar of Activities</span>
+                    </div>
+                    <table class="calendar-table">
+                        <thead>
+                            <tr><th>Su</th><th>Mo</th><th>Tu</th><th>We</th><th>Th</th><th>Fr</th><th>Sa</th></tr>
+                        </thead>
+                        <tbody id="calendar-body"></tbody>
+                    </table>
+                    <div style="margin-top: 20px;">
+                        <h4 style="color: #03396c; font-size: 0.9rem;">Upcoming Events</h4>
+                        <div id="upcoming-events-list">
+                            <p style="font-size: 0.8rem; color: #555;">No events scheduled for today.</p>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
